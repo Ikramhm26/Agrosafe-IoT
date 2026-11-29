@@ -48,7 +48,7 @@ def test_fraction_jour():
     assert b["Dr"] == pytest.approx(0.95 * 0.01)
 
 
-@pytest.mark.parametrize("j,kc", [(0, 0.30), (25, 0.30), (40, 0.75), (80, 1.20), (115, 0.90), (200, 0.60), (None, 1.20)])
+@pytest.mark.parametrize("j,kc", [(0, 0.30), (29, 0.30), (48, 0.75), (80, 1.20), (114, 1.20), (128, 0.90), (142, 0.60), (200, 0.60), (None, 1.20)])
 def test_kc_mais_par_stade(j, kc):
     assert g.kc_mais(j) == pytest.approx(kc)
 
