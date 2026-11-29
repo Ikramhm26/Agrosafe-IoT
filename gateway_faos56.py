@@ -77,9 +77,16 @@ CULTURES = {
     },
 }
 
-# Kc du maïs par stade (CDC §2.2, FAO-56 Tab. 12) : jours après semis.
+# Kc du maïs par stade : valeurs de FAO-56, Tableau 12 (maïs grain ; Kc end
+# 0,60 pour une récolte à grain humide, cas de l'ensilage ; Kc ini 0,30 =
+# valeur du groupe des céréales).
 KC_MAIS_INI, KC_MAIS_MID, KC_MAIS_END = 0.30, 1.20, 0.60
-J_FIN_INI, J_FIN_DEV, J_FIN_MID, J_FIN_LATE = 25, 55, 105, 125
+# Fins de stade en jours après semis, calculées pour Rabat-Salé (semis au
+# 15 mars) par cycle_mais_rabat.py : durée totale de 142 j par somme de
+# températures (base 6 °C, récolte ensilage à 1 846 °C.j, Bouazzama et al.,
+# 2012) sur les normales CLIMWAT ; répartition 30/40/50/30 de FAO-56,
+# Tableau 11 (ligne méditerranéenne). Stades : 29, 38, 47 et 28 jours.
+J_FIN_INI, J_FIN_DEV, J_FIN_MID, J_FIN_LATE = 29, 67, 114, 142
 
 # Marge d'incertitude de la décision (article §5.3) : le capteur V1.2 est
 # précis à ±5 % de teneur en eau après calibration. Les frontières
