@@ -24,7 +24,10 @@ process MAIN
         ENVIRONNEMENT [READ_SOL, READ_CUVE, READ_TEMP,
                        READ_PRESSION, READ_LORA, READ_DELTA, READ_PLUIE]
         ||
-        par RECV_BILAN in
+        -- changement 1 : rendez-vous a 3 ENVIRONNEMENT / ACQUISITION / SECURITE
+        -- sur les 7 lectures (avant : chaque lecture allait a l'un OU a l'autre)
+        par RECV_BILAN, READ_SOL, READ_CUVE, READ_TEMP, READ_PRESSION,
+            READ_LORA, READ_DELTA, READ_PLUIE in
             ACQUISITION [READ_SOL, READ_CUVE, READ_TEMP,
                          READ_PRESSION, READ_LORA, READ_DELTA,
                          READ_PLUIE, RECV_BILAN]
@@ -35,17 +38,20 @@ process MAIN
                 par DECIDE in
                     DECISION [EMIT_DECISION, DECIDE]
                     ||
-                    par CHECK_SAFETY, LOG_EVENT in
-                        SECURITE [READ_SOL, READ_CUVE, READ_TEMP,
-                                  READ_PRESSION, READ_LORA, READ_DELTA,
-                                  READ_PLUIE, DECIDE, CHECK_SAFETY, LOG_EVENT]
-                        ||
-                        par LOG_EVENT in
+                    -- changement 2 : SECURITE et ACTIONNEURS journalisent chacun
+                    -- vers JOURNAL (avant : rendez-vous a 3 sur LOG_EVENT, bloque
+                    -- quand SECURITE emet LOG_OK et ACTIONNEURS LOG_ALERTE)
+                    par LOG_EVENT in
+                        par CHECK_SAFETY in
+                            SECURITE [READ_SOL, READ_CUVE, READ_TEMP,
+                                      READ_PRESSION, READ_LORA, READ_DELTA,
+                                      READ_PLUIE, DECIDE, CHECK_SAFETY, LOG_EVENT]
+                            ||
                             ACTIONNEURS [CHECK_SAFETY, OPEN_VALVE, CLOSE_VALVE,
                                          PUMP_ON, PUMP_OFF, LOG_EVENT]
-                            ||
-                            JOURNAL [LOG_EVENT]
                         end par
+                        ||
+                        JOURNAL [LOG_EVENT]
                     end par
                 end par
             end par

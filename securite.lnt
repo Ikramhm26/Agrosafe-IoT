@@ -19,7 +19,7 @@ var
     pression : EtatPression,
     lora     : EtatLoRa,
     delta    : EtatCapteur,
-    pluie    : EtatPluie,
+    val_pluie    : EtatPluie,
     decision : DecisionIrrigation
 in
 loop
@@ -29,7 +29,7 @@ loop
     READ_PRESSION (?pression) ;
     READ_LORA (?lora) ;
     READ_DELTA (?delta) ;
-    READ_PLUIE (?pluie) ;
+    READ_PLUIE (?val_pluie) ;
     DECIDE (?decision) ;
 
     if (cuve == VIDE)
@@ -38,7 +38,7 @@ loop
     or (pression == FUITE_RESEAU)
     or (lora == PERDU)
     or (delta == DERIVE)
-    or (pluie == PLUIE)
+    or (val_pluie == PLUIE)
     then
         CHECK_SAFETY (BLOQUE) ;
         LOG_EVENT (LOG_ALERTE)
