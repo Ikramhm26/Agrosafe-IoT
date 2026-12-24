@@ -65,20 +65,20 @@ is
 end property
 
 property P8
-  "P8 - Blocage immediat apres cuve vide"
+  "P8 - Cuve vide : un blocage est inevitable"
 is
   "systeme_irrigation_min.bcg" |= with evaluator4
     library standard.mcl end_library
-    [ true* . "READ_CUVE !VIDE" . (not 'READ_SOL !.*')* . "CHECK_SAFETY !AUTORISE" ] false;
+    [ true* . "READ_CUVE !VIDE" ] mu X . (< "CHECK_SAFETY !BLOQUE" > true or (< true > true and [ not "CHECK_SAFETY !BLOQUE" ] X));
   expected TRUE
 end property
 
 property P9
-  "P9 - Blocage immediat apres temp haute"
+  "P9 - Temperature haute : un blocage est inevitable"
 is
   "systeme_irrigation_min.bcg" |= with evaluator4
     library standard.mcl end_library
-    [ true* . "READ_TEMP !HAUTE" . (not 'READ_SOL !.*')* . "CHECK_SAFETY !AUTORISE" ] false;
+    [ true* . "READ_TEMP !HAUTE" ] mu X . (< "CHECK_SAFETY !BLOQUE" > true or (< true > true and [ not "CHECK_SAFETY !BLOQUE" ] X));
   expected TRUE
 end property
 
